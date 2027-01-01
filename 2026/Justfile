@@ -1,0 +1,12 @@
+test:
+	uv run pytest
+
+lint:
+	uv run ruff format
+
+example num:
+	uv run python {{num}}/puzzle{{num}}.py {{num}}/example.txt
+
+challenge num:
+	uv run python {{num}}/puzzle{{num}}.py {{num}}/challenge.txt
+
