@@ -1,10 +1,19 @@
 import sys
+from collections import Counter
 
 
 def load(filename):
     with open(filename) as f:
         raw = f.read().strip()
     return raw
+
+
+def lengthen(raw):
+    freq = Counter(raw)
+    output = f"""{freq["r"] * "r"}{freq["v"] * "v"}{freq["b"] * "b"}{freq["g"] * "g"}{freq["y"] * "y"}{freq["o"] * "o"}"""
+    # for x, n in freq.most_common():
+    #     output += x * n
+    return output
 
 
 def distance(raw):
@@ -28,3 +37,4 @@ def distance(raw):
 
 if __name__ == "__main__":
     print(distance(load(sys.argv[1])))
+    print(distance(lengthen(load(sys.argv[1]))))
