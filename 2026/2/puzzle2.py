@@ -1,10 +1,14 @@
 import sys
 
 
-def distance(filename):
+def load(filename):
     with open(filename) as f:
         raw = f.read().strip()
-        directions = [{"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}[x] for x in raw]
+    return raw
+
+
+def distance(raw):
+    directions = [{"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}[x] for x in raw]
 
     pos, dist = 0, 0
     for direction in directions:
@@ -23,4 +27,4 @@ def distance(filename):
 
 
 if __name__ == "__main__":
-    print(distance(sys.argv[1]))
+    print(distance(load(sys.argv[1])))
