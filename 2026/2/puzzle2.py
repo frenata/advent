@@ -1,0 +1,26 @@
+import sys
+
+
+def distance(filename):
+    with open(filename) as f:
+        raw = f.read().strip()
+        directions = [{"r": 0, "o": 1, "y": 2, "g": 3, "b": 4, "v": 5}[x] for x in raw]
+
+    pos, dist = 0, 0
+    for direction in directions:
+        # breakpoint()
+        if direction == pos:
+            dist += 6
+        elif direction < pos:
+            dist += direction + 6 - pos
+            pos = direction
+        else:
+            dist += direction - pos
+            pos = direction
+
+    # breakpoint()
+    return dist
+
+
+if __name__ == "__main__":
+    print(distance(sys.argv[1]))
